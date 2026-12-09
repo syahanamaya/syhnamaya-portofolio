@@ -13,29 +13,48 @@
   let activeProjectIndex = 0;
   let activeImageIndex = 0;
 
-  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
+  const escapeHtml = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (character) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[character],
+    );
 
-  const imageLabel = (project, index) => project.assetLabel === "salindia"
-    ? `Salindia ${index + 1}`
-    : project.assetLabel === "gambar"
-      ? `Gambar ${index + 1}`
-      : project.images[index].label;
+  const imageLabel = (project, index) =>
+    project.assetLabel === "salindia"
+      ? `Salindia ${index + 1}`
+      : project.assetLabel === "gambar"
+        ? `Gambar ${index + 1}`
+        : project.images[index].label;
 
   const projectImageMarkup = (project) => {
     const image = project.images[0];
     return `<img class="project-visual-image" src="${escapeHtml(encodeURI(image.src))}" alt="${escapeHtml(`${project.title}: ${imageLabel(project, 0)}`)}" loading="lazy" decoding="async">`;
   };
 
+  // ── Render project cards ──────────────────────────────────────────────────
   const renderProjects = (filter = "Semua Proyek") => {
-    visibleProjects = projects.filter((project) => filter === "Semua Proyek" || project.category === filter);
+    visibleProjects = projects.filter(
+      (project) => filter === "Semua Proyek" || project.category === filter,
+    );
     if (!visibleProjects.length) {
       projectGrid.innerHTML = `<div class="project-empty"><p class="project-empty-label">KARYA PILIHAN</p><div><h3>${projects.length ? "Belum ada proyek dalam kategori ini." : "Kisah proyek sedang disiapkan."}</h3><p>${projects.length ? "Silakan pilih kategori lain." : "Detail proyek akan ditampilkan setelah siap dibagikan."}</p></div></div>`;
       return;
     }
 
-    projectGrid.innerHTML = visibleProjects.map((project, index) => `
+    projectGrid.innerHTML = visibleProjects
+      .map((project, index) => {
+        const toolsHtml =
+          Array.isArray(project.tools) && project.tools.length
+            ? `<p class="project-tools">${project.tools.map((t) => `<span>${escapeHtml(t)}</span>`).join("")}</p>`
+            : "";
+        return `
       <article class="project-card">
         <div class="project-card-visual">
           ${projectImageMarkup(project)}
@@ -45,12 +64,16 @@
           <div>
             <h3>${escapeHtml(project.title || "Nama proyek belum ditambahkan")}</h3>
             <p class="project-description">${escapeHtml(project.description || "Deskripsi singkat akan ditambahkan di sini.")}</p>
+            ${toolsHtml}
           </div>
           <div class="project-side"><span class="project-image-count">${project.images.length} ${escapeHtml(project.assetLabel)}</span><button class="project-view" type="button" data-project-index="${index}">Lihat Proyek <span aria-hidden="true">↗</span></button></div>
         </div>
-      </article>`).join("");
+      </article>`;
+      })
+      .join("");
   };
 
+  // ── Render case study dialog ──────────────────────────────────────────────
   const renderCaseStudy = (index) => {
     activeProjectIndex = index;
     activeImageIndex = 0;
@@ -59,19 +82,26 @@
     const image = project.images[activeImageIndex];
     const caption = imageLabel(project, activeImageIndex);
     const relatedProjectIndex = details.relatedProject
-      ? visibleProjects.findIndex((relatedProject) => relatedProject.title === details.relatedProject.projectTitle)
+      ? visibleProjects.findIndex(
+          (relatedProject) =>
+            relatedProject.title === details.relatedProject.projectTitle,
+        )
       : -1;
     const metaItems = [
       ["Jenis Proyek", details.projectType],
       ["Tahun", details.year],
       ["Peran", details.role],
-      ["Perangkat", Array.isArray(details.tools) ? details.tools.join(", ") : details.tools],
-      ["Pengujian", details.testing]
+      [
+        "Perangkat",
+        Array.isArray(details.tools) ? details.tools.join(", ") : details.tools,
+      ],
+      ["Pengujian", details.testing],
     ].filter(([, value]) => value);
-    const paragraphs = (value) => (Array.isArray(value) ? value : [value])
-      .filter(Boolean)
-      .map((text) => `<p>${escapeHtml(text)}</p>`)
-      .join("");
+    const paragraphs = (value) =>
+      (Array.isArray(value) ? value : [value])
+        .filter(Boolean)
+        .map((text) => `<p>${escapeHtml(text)}</p>`)
+        .join("");
     const sections = [
       details.overview || project.description
         ? `<section class="project-info-section project-overview"><h3>Gambaran Proyek</h3>${paragraphs(details.overview || project.description)}</section>`
@@ -104,14 +134,18 @@
         ? `<section class="project-info-section project-result"><h3>${escapeHtml(details.resultTitle || "Hasil")}</h3>${paragraphs(details.result)}</section>`
         : "",
       details.relatedProject
-        ? `<section class="project-info-section project-related"><h3>Proyek Terkait</h3><p>${escapeHtml(details.relatedProject.description)}</p>${relatedProjectIndex >= 0
-          ? `<button type="button" class="related-project-link" data-related-project-index="${relatedProjectIndex}">${escapeHtml(details.relatedProject.title)} <span aria-hidden="true">↗</span></button>`
-          : `<p class="related-project-title">${escapeHtml(details.relatedProject.title)}</p>`}</section>`
-        : ""
-    ].filter(Boolean).join("");
+        ? `<section class="project-info-section project-related"><h3>Proyek Terkait</h3><p>${escapeHtml(details.relatedProject.description)}</p>${
+            relatedProjectIndex >= 0
+              ? `<button type="button" class="related-project-link" data-related-project-index="${relatedProjectIndex}">${escapeHtml(details.relatedProject.title)} <span aria-hidden="true">↗</span></button>`
+              : `<p class="related-project-title">${escapeHtml(details.relatedProject.title)}</p>`
+          }</section>`
+        : "",
+    ]
+      .filter(Boolean)
+      .join("");
     const projectLinks = [
       ["GitHub", details.links && details.links.github],
-      ["Demo Langsung", details.links && details.links.liveDemo]
+      ["Demo Langsung", details.links && details.links.liveDemo],
     ].filter(([, href]) => href && validUrl(href));
     caseStudyContent.innerHTML = `
       <header class="case-study-header">
@@ -145,24 +179,84 @@
     document.body.classList.add("dialog-open");
   };
 
-  document.querySelector(".project-filters").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-filter]");
-    if (!button) return;
+  // ── Filter buttons ────────────────────────────────────────────────────────
+  const setActiveFilter = (filterValue) => {
     document.querySelectorAll(".filter-button").forEach((filterButton) => {
-      const selected = filterButton === button;
+      const selected = filterButton.dataset.filter === filterValue;
       filterButton.classList.toggle("is-selected", selected);
       filterButton.setAttribute("aria-pressed", String(selected));
     });
-    renderProjects(button.dataset.filter);
-  });
+    renderProjects(filterValue);
+  };
+
+  document
+    .querySelector(".project-filters")
+    .addEventListener("click", (event) => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      setActiveFilter(button.dataset.filter);
+    });
 
   projectGrid.addEventListener("click", (event) => {
     const button = event.target.closest("[data-project-index]");
     if (button) renderCaseStudy(Number(button.dataset.projectIndex));
   });
 
+  // ── Hero scroll-and-filter buttons ───────────────────────────────────────
+  const heroScrollFilter = (filterValue) => {
+    const projectsSection = document.querySelector("#projects");
+    if (projectsSection) {
+      projectsSection.scrollIntoView({ behavior: "smooth" });
+    }
+    // Slight delay so the section is visible before the filter switches
+    setTimeout(() => setActiveFilter(filterValue), 350);
+  };
+
+  const btnGraphic = document.querySelector("#btn-graphic");
+  const btnUiux = document.querySelector("#btn-uiux");
+  if (btnGraphic) {
+    btnGraphic.addEventListener("click", (e) => {
+      e.preventDefault();
+      heroScrollFilter("Desain Grafis");
+    });
+  }
+  if (btnUiux) {
+    btnUiux.addEventListener("click", (e) => {
+      e.preventDefault();
+      heroScrollFilter("Desain UI/UX");
+    });
+  }
+
+  // ── CV dropdown ───────────────────────────────────────────────────────────
+  const cvToggleBtn = document.querySelector("#cv-dropdown-btn");
+  const cvDropdownMenu = document.querySelector("#cv-dropdown-menu");
+  if (cvToggleBtn && cvDropdownMenu) {
+    const openCvMenu = (open) => {
+      cvDropdownMenu.hidden = !open;
+      cvToggleBtn.setAttribute("aria-expanded", String(open));
+    };
+    cvToggleBtn.addEventListener("click", () => {
+      const isOpen = cvToggleBtn.getAttribute("aria-expanded") === "true";
+      openCvMenu(!isOpen);
+    });
+    document.addEventListener("click", (e) => {
+      if (
+        !cvToggleBtn.contains(e.target) &&
+        !cvDropdownMenu.contains(e.target)
+      ) {
+        openCvMenu(false);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") openCvMenu(false);
+    });
+  }
+
+  // ── Case study interactions ───────────────────────────────────────────────
   caseStudyContent.addEventListener("click", (event) => {
-    const relatedProjectButton = event.target.closest("[data-related-project-index]");
+    const relatedProjectButton = event.target.closest(
+      "[data-related-project-index]",
+    );
     if (relatedProjectButton) {
       renderCaseStudy(Number(relatedProjectButton.dataset.relatedProjectIndex));
       return;
@@ -181,13 +275,22 @@
     const button = event.target.closest("[data-image-step]");
     if (!button) return;
     const project = visibleProjects[activeProjectIndex];
-    activeImageIndex = (activeImageIndex + Number(button.dataset.imageStep) + project.images.length) % project.images.length;
+    activeImageIndex =
+      (activeImageIndex +
+        Number(button.dataset.imageStep) +
+        project.images.length) %
+      project.images.length;
     const image = project.images[activeImageIndex];
     const caption = imageLabel(project, activeImageIndex);
-    caseStudyContent.querySelector(".project-gallery-image").src = encodeURI(image.src);
-    caseStudyContent.querySelector(".project-gallery-image").alt = `${project.title}: ${caption}`;
-    caseStudyContent.querySelector(".project-gallery-caption").textContent = caption;
-    caseStudyContent.querySelector(".gallery-counter").textContent = `${activeImageIndex + 1} / ${project.images.length}`;
+    caseStudyContent.querySelector(".project-gallery-image").src = encodeURI(
+      image.src,
+    );
+    caseStudyContent.querySelector(".project-gallery-image").alt =
+      `${project.title}: ${caption}`;
+    caseStudyContent.querySelector(".project-gallery-caption").textContent =
+      caption;
+    caseStudyContent.querySelector(".gallery-counter").textContent =
+      `${activeImageIndex + 1} / ${project.images.length}`;
   });
 
   caseStudyPagination.addEventListener("click", (event) => {
@@ -196,9 +299,11 @@
     renderCaseStudy(activeProjectIndex + Number(button.dataset.caseStep));
   });
 
+  // ── Dialog close / escape ─────────────────────────────────────────────────
   const closeDialog = (dialog) => {
     dialog.close();
-    if (!document.querySelector("dialog[open]")) document.body.classList.remove("dialog-open");
+    if (!document.querySelector("dialog[open]"))
+      document.body.classList.remove("dialog-open");
   };
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
@@ -215,22 +320,28 @@
     document.querySelector("#projects").scrollIntoView({ behavior: "smooth" });
   });
   document.querySelectorAll(".dialog-close").forEach((button) => {
-    button.addEventListener("click", () => closeDialog(button.closest("dialog")));
+    button.addEventListener("click", () =>
+      closeDialog(button.closest("dialog")),
+    );
   });
   document.querySelectorAll("dialog").forEach((dialog) => {
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) closeDialog(dialog);
     });
     dialog.addEventListener("close", () => {
-      if (!document.querySelector("dialog[open]")) document.body.classList.remove("dialog-open");
+      if (!document.querySelector("dialog[open]"))
+        document.body.classList.remove("dialog-open");
     });
   });
 
+  // ── Certificates ──────────────────────────────────────────────────────────
   const certificateGrid = document.querySelector("#certificate-grid");
   if (!certificates.length) {
     certificateGrid.innerHTML = `<div class="certificate-empty"><h3>Sertifikat akan ditampilkan di sini.</h3><p>Belum ada informasi atau gambar sertifikat.</p></div>`;
   } else {
-    certificateGrid.innerHTML = certificates.map((certificate, index) => `
+    certificateGrid.innerHTML = certificates
+      .map(
+        (certificate, index) => `
       <article class="certificate-card${certificate.image ? "" : " certificate-card-text"}">
         ${certificate.image ? `<button class="certificate-image-button" type="button" data-certificate-index="${index}" aria-label="Lihat pratinjau ${escapeHtml(certificate.name || "sertifikat")}"><img src="${escapeHtml(certificate.image)}" alt="${escapeHtml(certificate.name || "Sertifikat")}"></button>` : ""}
         <div class="certificate-info">
@@ -238,7 +349,9 @@
           <p>${escapeHtml(certificate.organization || "Penerbit belum ditambahkan")} · ${escapeHtml(certificate.year || "Tahun —")}</p>
           ${certificate.description ? `<p class="certificate-description">${escapeHtml(certificate.description)}</p>` : ""}
         </div>
-      </article>`).join("");
+      </article>`,
+      )
+      .join("");
   }
 
   certificateGrid.addEventListener("click", (event) => {
@@ -248,15 +361,22 @@
     if (!certificate.image) return;
     certificatePreview.src = certificate.image;
     certificatePreview.alt = certificate.name || "Gambar sertifikat";
-    certificateCaption.textContent = [certificate.name, certificate.organization, certificate.year].filter(Boolean).join(" · ");
+    certificateCaption.textContent = [
+      certificate.name,
+      certificate.organization,
+      certificate.year,
+    ]
+      .filter(Boolean)
+      .join(" · ");
     imageDialog.showModal();
     document.body.classList.add("dialog-open");
   });
 
+  // ── Contact / social links ─────────────────────────────────────────────────
   const socialItems = [
     ["linkedin", "LinkedIn", "in"],
     ["github", "GitHub", "⌘"],
-    ["email", "Surel", "✉"]
+    ["email", "Surel", "✉"],
   ];
   const validUrl = (value) => {
     try {
@@ -272,29 +392,36 @@
     if (key === "phone") return `tel:${value.replace(/[^\d+]/g, "")}`;
     return validUrl(value) ? value : "";
   };
-  const externalContactAttributes = (key) => key === "email" || key === "phone"
-    ? ""
-    : ' target="_blank" rel="noopener noreferrer"';
-  document.querySelector("#hero-social").innerHTML = socialItems.map(([key, label, mark]) => {
-    const value = profile[key];
-    const href = contactHref(key, value);
-    return href
-      ? `<a class="social-link" href="${escapeHtml(href)}"${externalContactAttributes(key)}><span class="social-mark" aria-hidden="true">${mark}</span>${label}</a>`
-      : `<span class="social-placeholder" aria-label="Tautan profil ${label} belum ditambahkan"><span class="social-mark" aria-hidden="true">${mark}</span><span>${label}<small>Tautan belum ditambahkan</small></span></span>`;
-  }).join("");
+  const externalContactAttributes = (key) =>
+    key === "email" || key === "phone"
+      ? ""
+      : ' target="_blank" rel="noopener noreferrer"';
+  document.querySelector("#hero-social").innerHTML = socialItems
+    .map(([key, label, mark]) => {
+      const value = profile[key];
+      const href = contactHref(key, value);
+      return href
+        ? `<a class="social-link" href="${escapeHtml(href)}"${externalContactAttributes(key)}><span class="social-mark" aria-hidden="true">${mark}</span>${label}</a>`
+        : `<span class="social-placeholder" aria-label="Tautan profil ${label} belum ditambahkan"><span class="social-mark" aria-hidden="true">${mark}</span><span>${label}<small>Tautan belum ditambahkan</small></span></span>`;
+    })
+    .join("");
   const phoneContact = profile.phone
     ? `<a class="contact-link" href="${escapeHtml(contactHref("phone", profile.phone))}"><span aria-hidden="true">☎</span>${escapeHtml(profile.phone)}</a>`
     : "";
-  document.querySelector("#contact-links").innerHTML = socialItems.map(([key, label, mark]) => {
-    const value = profile[key];
-    const href = contactHref(key, value);
-    return href
-      ? `<a class="contact-link" href="${escapeHtml(href)}"${externalContactAttributes(key)}><span aria-hidden="true">${mark}</span>${escapeHtml(value)}</a>`
-      : `<span class="contact-placeholder">Kontak ${label} belum ditambahkan</span>`;
-  }).join("") + phoneContact;
+  document.querySelector("#contact-links").innerHTML =
+    socialItems
+      .map(([key, label, mark]) => {
+        const value = profile[key];
+        const href = contactHref(key, value);
+        return href
+          ? `<a class="contact-link" href="${escapeHtml(href)}"${externalContactAttributes(key)}><span aria-hidden="true">${mark}</span>${escapeHtml(value)}</a>`
+          : `<span class="contact-placeholder">Kontak ${label} belum ditambahkan</span>`;
+      })
+      .join("") + phoneContact;
   const contactLocation = document.querySelector("#contact-location");
   contactLocation.textContent = profile.location || "";
   contactLocation.hidden = !profile.location;
 
-  renderProjects();
+  // ── Initial render ────────────────────────────────────────────────────────
+  renderProjects("Semua Proyek");
 })();

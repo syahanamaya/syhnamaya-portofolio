@@ -1,19 +1,24 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f9fc">
-    <meta name="description" content="Syahana Maya Sya'bana, lulusan Sistem Informasi Universitas Pamulang dengan IPK 3,68/4,00 yang berfokus pada desain UI/UX.">
-    <title>Syahana Maya Sya'bana — Desainer UI/UX</title>
-    <meta name="description" content="Portofolio Syahana Maya Sya'bana — UI/UX Designer yang berfokus pada desain antarmuka digital, pengalaman pengguna, dan pengembangan web."/>
-    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/animations.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f9fc" />
+    <meta
+      name="description"
+      content="Portofolio Syahana Maya Sya'bana: desain grafis, konten media sosial, dan UI/UX untuk kebutuhan promosi dan produk digital."
+    />
+    <title>Syahana Maya Sya'bana — Graphic &amp; UI/UX Designer</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/animations.css" />
     <script src="js/projects.js" defer></script>
     <script src="js/navigation.js" defer></script>
     <script src="js/main.js" defer></script>
@@ -22,11 +27,21 @@
     <a class="skip-link" href="#main">Lewati ke konten utama</a>
     <header class="site-header" id="top">
       <nav class="navigation container" aria-label="Navigasi utama">
-        <a class="brand" href="#home" aria-label="Beranda Syahana Maya Sya'bana">
+        <a
+          class="brand"
+          href="#home"
+          aria-label="Beranda Syahana Maya Sya'bana"
+        >
           <span class="brand-logo">SMS<span class="brand-dot">.</span></span>
           <span class="brand-name">SYAHANA MAYA</span>
         </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Buka menu navigasi">
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+          aria-label="Buka menu navigasi"
+        >
           <span></span><span></span>
         </button>
         <div class="navigation-menu" id="primary-menu">
@@ -36,79 +51,218 @@
           <a class="navigation-link" href="#skills">Keahlian</a>
           <a class="navigation-link" href="#projects">Proyek</a>
           <a class="navigation-link" href="#certificates">Sertifikat</a>
-          <a class="button button-small button-dark nav-contact" href="#contact">Hubungi Saya <span aria-hidden="true">↗</span></a>
+          <a class="button button-small button-dark nav-contact" href="#contact"
+            >Hubungi Saya <span aria-hidden="true">↗</span></a
+          >
         </div>
       </nav>
     </header>
 
     <main id="main">
-      <section class="hero section-shell" id="home" aria-labelledby="hero-title">
+      <section
+        class="hero section-shell"
+        id="home"
+        aria-labelledby="hero-title"
+      >
         <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="eyebrow-line"></span> PORTOFOLIO DESAINER UI/UX</p>
-          <h1 id="hero-title">Merancang pengalaman digital <span>yang bermakna.</span></h1>
-          <p class="hero-description">Saya Syahana Maya Sya'bana, lulusan baru Sistem Informasi Universitas Pamulang dengan IPK 3,68/4,00. Saya berfokus pada desain UI/UX dan pernah merancang antarmuka sistem internal Komnas HAM.</p>
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span> PORTOFOLIO DESAINER GRAFIS &amp;
+            UI/UX
+          </p>
+          <h1 id="hero-title">
+            Merancang visual yang menarik dan pengalaman digital
+            <span>yang bermakna.</span>
+          </h1>
+          <p class="hero-description">
+            Saya Syahana Maya Sya'bana, lulusan baru Sistem Informasi dengan
+            latar belakang Multimedia. Saya merancang konten visual untuk media
+            sosial serta antarmuka digital yang konsisten, komunikatif, dan
+            mudah digunakan.
+          </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects">Jelajahi Proyek <span aria-hidden="true">↘</span></a>
-            <a class="button button-outline" id="download-cv" href="assets/cv/CV_Syahana_Maya_UI_UX.pdf" download="CV_Syahana_Maya_UI_UX.pdf">Unduh CV <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="#projects" id="btn-graphic"
+              >Lihat Karya Grafis <span aria-hidden="true">↘</span></a
+            >
+            <a class="button button-outline" href="#projects" id="btn-uiux"
+              >Lihat Karya UI/UX <span aria-hidden="true">↘</span></a
+            >
+            <div class="cv-dropdown" id="cv-dropdown-wrapper">
+              <button
+                class="button button-outline cv-dropdown-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-haspopup="true"
+                id="cv-dropdown-btn"
+              >
+                Unduh CV <span aria-hidden="true">↓</span>
+              </button>
+              <div
+                class="cv-dropdown-menu"
+                id="cv-dropdown-menu"
+                role="menu"
+                hidden
+              >
+                <a
+                  class="cv-dropdown-item"
+                  href="assets/cv/CV_Syahana_Maya_Graphic_Design.pdf"
+                  download="CV_Syahana_Maya_Graphic_Design.pdf"
+                  role="menuitem"
+                  >CV Graphic Design</a
+                >
+                <a
+                  class="cv-dropdown-item"
+                  href="assets/cv/CV_Syahana_Maya_UI_UX.pdf"
+                  download="CV_Syahana_Maya_UI_UX.pdf"
+                  role="menuitem"
+                  >CV UI/UX</a
+                >
+              </div>
+            </div>
           </div>
-          <div class="hero-social" id="hero-social" aria-label="Tautan sosial"></div>
+          <div
+            class="hero-social"
+            id="hero-social"
+            aria-label="Tautan sosial"
+          ></div>
         </div>
 
         <div class="hero-visual reveal">
           <div class="hero-portrait-stage">
-            <img class="hero-portrait" src="assets/images/profile/Hero.png" alt="Foto profesional Syahana Maya Sya'bana" fetchpriority="high">
+            <img
+              class="hero-portrait"
+              src="assets/images/profile/Hero.png"
+              alt="Foto profesional Syahana Maya Sya'bana"
+              fetchpriority="high"
+            />
           </div>
         </div>
       </section>
 
-      <section class="about-section section-pad" id="about" aria-labelledby="about-title">
+      <section
+        class="about-section section-pad"
+        id="about"
+        aria-labelledby="about-title"
+      >
         <div class="container about-layout">
           <div class="about-image-wrap reveal">
             <div class="about-image-placeholder">
-              <img class="about-portrait" src="assets/images/profile/About.png" alt="Syahana Maya Sya'bana mengenakan blus putih dan celana biru tua" loading="lazy">
+              <img
+                class="about-portrait"
+                src="assets/images/profile/About.jpeg"
+                alt="Syahana Maya Sya'bana mengenakan blus putih dan celana biru tua"
+                loading="lazy"
+              />
             </div>
           </div>
           <div class="about-copy reveal">
-            <p class="eyebrow"><span class="eyebrow-line"></span> TENTANG SAYA</p>
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span> TENTANG SAYA
+            </p>
             <h2 id="about-title">Sedikit tentang <span>saya.</span></h2>
-            <p class="about-lead">Saya lulusan baru S1 Sistem Informasi Universitas Pamulang dengan IPK 3,68/4,00 yang berfokus pada desain UI/UX. Saya berpengalaman merancang antarmuka sistem internal Komnas HAM melalui analisis kebutuhan pengguna, penyusunan alur pengguna, kerangka tampilan, dan desain fidelitas tinggi menggunakan Figma.</p>
-            <p class="about-detail">Saya memahami dasar implementasi desain web menggunakan HTML, CSS, dan Tailwind CSS. Saya menggabungkan analisis sistem dan perancangan antarmuka untuk menyusun solusi digital yang sesuai dengan kebutuhan pengguna.</p>
+            <p class="about-lead">
+              Saya lulusan baru S1 Sistem Informasi Universitas Pamulang (IPK
+              3,68/4,00) dengan latar belakang Multimedia. Saya berpengalaman
+              merancang konten visual untuk media sosial—mulai dari feed
+              Instagram, carousel, story, hingga materi promosi produk. Saya
+              menguasai Canva, Figma, Adobe Photoshop, Adobe Express, dan
+              CapCut, serta memahami tipografi, layout, komposisi warna, dan
+              konsistensi identitas merek.
+            </p>
+            <p class="about-detail">
+              Di samping desain grafis, saya juga memiliki pengalaman UI/UX:
+              merancang wireframe dan desain high-fidelity di Figma untuk sistem
+              internal Komnas HAM, mencakup tiga peran pengguna (Admin, Biro
+              Hukum, dan Pengusul).
+            </p>
             <div class="about-facts">
-              <div class="fact-item"><span class="fact-number">01</span><div><h3>Pendidikan</h3><p>S1 Sistem Informasi · Fakultas Ilmu Komputer<br>Universitas Pamulang · September 2022–Agustus 2026</p></div></div>
-              <div class="fact-item"><span class="fact-number">02</span><div><h3>IPK</h3><p>3,68 / 4,00</p></div></div>
+              <div class="fact-item">
+                <span class="fact-number">01</span>
+                <div>
+                  <h3>Pendidikan</h3>
+                  <p>
+                    S1 Sistem Informasi · Fakultas Ilmu Komputer<br />Universitas
+                    Pamulang · September 2022–Agustus 2026
+                  </p>
+                </div>
+              </div>
+              <div class="fact-item">
+                <span class="fact-number">02</span>
+                <div>
+                  <h3>IPK</h3>
+                  <p>3,68 / 4,00</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="experience-section section-pad" id="experience" aria-labelledby="experience-title">
+      <section
+        class="experience-section section-pad"
+        id="experience"
+        aria-labelledby="experience-title"
+      >
         <div class="container">
           <div class="section-heading reveal">
-            <div><p class="eyebrow"><span class="eyebrow-line"></span> PENGALAMAN KERJA</p><h2 id="experience-title">Pengalaman <span>kerja.</span></h2></div>
-            <p class="section-intro">Pengalaman saya dalam dukungan TI serta pengelolaan media sosial dan konten.</p>
+            <div>
+              <p class="eyebrow">
+                <span class="eyebrow-line"></span> PENGALAMAN KERJA
+              </p>
+              <h2 id="experience-title">Pengalaman <span>kerja.</span></h2>
+            </div>
+            <p class="section-intro">
+              Pengalaman saya dalam desain grafis, pengelolaan media sosial, dan
+              desain UI/UX.
+            </p>
           </div>
           <div class="experience-list">
             <article class="experience-item reveal">
-              <p class="experience-period">Juli–Agustus 2024</p>
+              <p class="experience-period">September 2026–Sekarang</p>
               <div>
-                <h3>Magang Dukungan TI</h3>
-                <p>Komisi Nasional Hak Asasi Manusia (Komnas HAM)</p>
+                <h3>Social Media Designer &amp; Content Planner (Freelance)</h3>
+                <p>UMKM Warung Wareg Bintaro</p>
                 <ul>
-                  <li>Mengidentifikasi kebutuhan pengguna dari tiga peran—Admin, Biro Hukum, dan Pengusul—sebagai dasar pengembangan sistem.</li>
-                  <li>Menyusun alur pengguna, pemodelan sistem menggunakan UML, dan desain basis data untuk proses pengajuan serta peninjauan usulan peraturan.</li>
-                  <li>Berkontribusi dalam perancangan UI/UX menggunakan Figma, mencakup dasbor, formulir pengajuan, tabel usulan, serta fitur catatan dan reviu.</li>
+                  <li>
+                    Merancang konten visual promosi (feed, carousel, story, dan
+                    Reels) di Instagram, TikTok, dan Threads yang konsisten
+                    dengan identitas merek.
+                  </li>
+                  <li>
+                    Menyusun kalender konten mingguan untuk menjaga konsistensi
+                    pesan dan tampilan visual.
+                  </li>
+                  <li>
+                    Mengembangkan konsep promosi menu yang menonjolkan produk,
+                    harga, dan daya tarik visual menggunakan Canva, Adobe
+                    Express, dan CapCut.
+                  </li>
+                  <li>
+                    Menulis copywriting, hook, caption, dan CTA yang selaras
+                    dengan desain.
+                  </li>
+                  <li>
+                    Salah satu Instagram Reels mencapai 1.600 penayangan;
+                    pengikut bertambah dari 90 menjadi 105.
+                  </li>
                 </ul>
               </div>
             </article>
             <article class="experience-item reveal">
-              <p class="experience-period">September 2026–Sekarang</p>
+              <p class="experience-period">Juli–Agustus 2024</p>
               <div>
-                <h3>Admin Media Sosial &amp; Perencana Konten (Pekerja Lepas)</h3>
-                <p>UMKM Warung Wareg Bintaro</p>
+                <h3>IT Support Intern</h3>
+                <p>Komisi Nasional Hak Asasi Manusia (Komnas HAM)</p>
                 <ul>
-                  <li>Menyusun kalender konten mingguan untuk Instagram, TikTok, dan Threads guna menjaga konsistensi komunikasi dan identitas visual merek.</li>
-                  <li>Membuat materi visual promosi, konten media sosial, dan teks promosi menggunakan Canva, CapCut, serta Adobe Express; salah satu Instagram Reels mencapai 1.600 penayangan.</li>
-                  <li>Memantau penayangan, jangkauan, dan interaksi serta mengelola komunikasi dengan audiens. Jumlah pengikut bertambah dari 90 menjadi 105 selama periode pengelolaan.</li>
+                  <li>
+                    Merancang tampilan antarmuka dashboard internal dengan
+                    hierarki visual yang jelas dan mudah digunakan.
+                  </li>
+                  <li>
+                    Menyusun wireframe dan desain high-fidelity di
+                    Figma—mencakup dashboard, formulir pengajuan, tabel usulan,
+                    dan fitur catatan/reviu—untuk tiga peran pengguna: Admin,
+                    Biro Hukum, dan Pengusul.
+                  </li>
                 </ul>
               </div>
             </article>
@@ -116,63 +270,275 @@
         </div>
       </section>
 
-      <section class="skills-section section-pad" id="skills" aria-labelledby="skills-title">
+      <section
+        class="skills-section section-pad"
+        id="skills"
+        aria-labelledby="skills-title"
+      >
         <div class="container">
-          <div class="section-heading skills-heading reveal"><div><p class="eyebrow"><span class="eyebrow-line"></span> KEAHLIAN DAN KEMAMPUAN</p><h2 id="skills-title">Keahlian &amp; <span>perangkat.</span></h2></div><p class="section-intro">Perangkat dan kemampuan yang saya gunakan untuk merancang serta mengembangkan pengalaman digital.</p></div>
+          <div class="section-heading skills-heading reveal">
+            <div>
+              <p class="eyebrow">
+                <span class="eyebrow-line"></span> KEAHLIAN DAN KEMAMPUAN
+              </p>
+              <h2 id="skills-title">Keahlian &amp; <span>perangkat.</span></h2>
+            </div>
+            <p class="section-intro">
+              Perangkat dan kemampuan yang saya gunakan untuk merancang konten
+              visual dan pengalaman digital.
+            </p>
+          </div>
           <div class="skill-groups">
-            <div class="skill-group reveal"><span class="skill-group-number">01</span><div><h3>Desain UI/UX</h3><ul class="skill-tags"><li>Desain UI</li><li>Kerangka Tampilan</li><li>Alur Pengguna</li><li>Prototipe</li></ul></div></div>
-            <div class="skill-group reveal"><span class="skill-group-number">02</span><div><h3>Analisis UX &amp; Sistem</h3><ul class="skill-tags"><li>Analisis Kebutuhan Pengguna</li><li>Alur Sistem</li><li>UML</li></ul></div></div>
-            <div class="skill-group reveal"><span class="skill-group-number">03</span><div><h3>Perangkat Desain</h3><ul class="skill-tags"><li>Figma</li><li>Draw.io</li><li>Canva</li><li>Adobe Express</li><li>Adobe Photoshop</li></ul></div></div>
-            <div class="skill-group reveal"><span class="skill-group-number">04</span><div><h3>Dasar Front-End</h3><ul class="skill-tags"><li>HTML</li><li>CSS</li><li>Tailwind CSS</li><li>JavaScript Dasar</li></ul></div></div>
-            <div class="skill-group reveal"><span class="skill-group-number">05</span><div><h3>Kolaborasi &amp; Kontrol Versi</h3><ul class="skill-tags"><li>Git</li><li>GitHub</li></ul></div></div>
-            <div class="skill-group reveal"><span class="skill-group-number">06</span><div><h3>Keterampilan Interpersonal</h3><ul class="skill-tags"><li>Pemecahan Masalah</li><li>Perhatian pada Detail</li><li>Kerja Sama Tim</li><li>Adaptabilitas</li></ul></div></div>
+            <div class="skill-group reveal">
+              <span class="skill-group-number">01</span>
+              <div>
+                <h3>Desain Grafis</h3>
+                <ul class="skill-tags">
+                  <li>Desain Media Sosial</li>
+                  <li>Layout &amp; Komposisi</li>
+                  <li>Tipografi</li>
+                  <li>Teori Warna</li>
+                  <li>Konsistensi Merek</li>
+                </ul>
+              </div>
+            </div>
+            <div class="skill-group reveal">
+              <span class="skill-group-number">02</span>
+              <div>
+                <h3>Perangkat Desain</h3>
+                <ul class="skill-tags">
+                  <li>Adobe Photoshop</li>
+                  <li>Canva</li>
+                  <li>Figma</li>
+                  <li>Adobe Express</li>
+                  <li>CapCut</li>
+                </ul>
+              </div>
+            </div>
+            <div class="skill-group reveal">
+              <span class="skill-group-number">03</span>
+              <div>
+                <h3>Konten</h3>
+                <ul class="skill-tags">
+                  <li>Perencanaan Konten</li>
+                  <li>Copywriting</li>
+                  <li>Caption &amp; CTA</li>
+                </ul>
+              </div>
+            </div>
+            <div class="skill-group reveal">
+              <span class="skill-group-number">04</span>
+              <div>
+                <h3>
+                  Desain UI/UX <span class="skill-group-note">(Pendukung)</span>
+                </h3>
+                <ul class="skill-tags">
+                  <li>Desain UI</li>
+                  <li>Wireframe</li>
+                  <li>Alur Pengguna</li>
+                  <li>Prototipe</li>
+                </ul>
+              </div>
+            </div>
+            <div class="skill-group reveal">
+              <span class="skill-group-number">05</span>
+              <div>
+                <h3>Pendukung Teknis</h3>
+                <ul class="skill-tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>Tailwind CSS</li>
+                  <li>JavaScript Dasar</li>
+                  <li>Git &amp; GitHub</li>
+                  <li>
+                    <span class="skill-tag-minor"
+                      >Analisis Sistem (UML, Draw.io)</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="skill-group reveal">
+              <span class="skill-group-number">06</span>
+              <div>
+                <h3>Keterampilan Interpersonal</h3>
+                <ul class="skill-tags">
+                  <li>Pemecahan Masalah</li>
+                  <li>Perhatian pada Detail</li>
+                  <li>Kerja Sama Tim</li>
+                  <li>Adaptabilitas</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="projects-section section-pad" id="projects" aria-labelledby="projects-title">
+      <section
+        class="projects-section section-pad"
+        id="projects"
+        aria-labelledby="projects-title"
+      >
         <div class="container">
           <div class="section-heading reveal">
-            <div><p class="eyebrow"><span class="eyebrow-line"></span> PILIHAN KARYA</p><h2 id="projects-title">Proyek <span>pilihan.</span></h2></div>
-            <p class="section-intro">Kumpulan proyek desain dan digital yang pernah saya kerjakan.</p>
+            <div>
+              <p class="eyebrow">
+                <span class="eyebrow-line"></span> PILIHAN KARYA
+              </p>
+              <h2 id="projects-title">Proyek <span>pilihan.</span></h2>
+            </div>
+            <p class="section-intro">
+              Kumpulan proyek desain grafis, media sosial, dan UI/UX yang pernah
+              saya kerjakan.
+            </p>
           </div>
-          <div class="project-filters" role="group" aria-label="Saring proyek berdasarkan kategori">
-            <button class="filter-button is-selected" type="button" data-filter="Semua Proyek" aria-pressed="true">Semua Proyek</button>
-            <button class="filter-button" type="button" data-filter="Desain UI/UX" aria-pressed="false">Desain UI/UX</button>
-            <button class="filter-button" type="button" data-filter="Desain Grafis" aria-pressed="false">Desain Grafis</button>
-            <button class="filter-button" type="button" data-filter="Desain Media Sosial" aria-pressed="false">Desain Media Sosial</button>
+          <div
+            class="project-filters"
+            role="group"
+            aria-label="Saring proyek berdasarkan kategori"
+          >
+            <button
+              class="filter-button is-selected"
+              type="button"
+              data-filter="Semua Proyek"
+              aria-pressed="true"
+            >
+              Semua Proyek
+            </button>
+            <button
+              class="filter-button"
+              type="button"
+              data-filter="Desain Grafis"
+              aria-pressed="false"
+            >
+              Desain Grafis
+            </button>
+            <button
+              class="filter-button"
+              type="button"
+              data-filter="Desain Media Sosial"
+              aria-pressed="false"
+            >
+              Desain Media Sosial
+            </button>
+            <button
+              class="filter-button"
+              type="button"
+              data-filter="Desain UI/UX"
+              aria-pressed="false"
+            >
+              Desain UI/UX
+            </button>
           </div>
           <div class="project-grid" id="project-grid" aria-live="polite"></div>
-          <p class="section-footnote">Pilih proyek untuk melihat gambar-gambarnya.</p>
+          <p class="section-footnote">
+            Pilih proyek untuk melihat gambar-gambarnya.
+          </p>
         </div>
       </section>
 
-      <section class="certificates-section section-pad" id="certificates" aria-labelledby="certificates-title">
+      <section
+        class="certificates-section section-pad"
+        id="certificates"
+        aria-labelledby="certificates-title"
+      >
         <div class="container">
-          <div class="section-heading reveal"><div><p class="eyebrow"><span class="eyebrow-line"></span> TERUS BELAJAR</p><h2 id="certificates-title">Sertifikat &amp; <span>pembelajaran.</span></h2></div><p class="section-intro">Sertifikat dan pelatihan yang menjadi bagian dari perjalanan belajar saya.</p></div>
-          <div class="certificate-grid" id="certificate-grid" aria-live="polite"></div>
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">
+                <span class="eyebrow-line"></span> TERUS BELAJAR
+              </p>
+              <h2 id="certificates-title">
+                Sertifikat &amp; <span>pembelajaran.</span>
+              </h2>
+            </div>
+            <p class="section-intro">
+              Sertifikat dan pelatihan yang menjadi bagian dari perjalanan
+              belajar saya.
+            </p>
+          </div>
+          <div
+            class="certificate-grid"
+            id="certificate-grid"
+            aria-live="polite"
+          ></div>
         </div>
       </section>
 
-      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <section
+        class="contact-section"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
         <div class="container contact-layout reveal">
-          <div><p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> ADA IDE ATAU PROYEK?</p><h2 id="contact-title">Mari ciptakan sesuatu yang <em>bermakna.</em></h2><p class="contact-description">Punya proyek atau kesempatan untuk dibicarakan? Silakan hubungi saya.</p><p class="contact-location" id="contact-location"></p></div>
-          <div class="contact-actions"><div class="contact-links" id="contact-links"></div><a class="button button-light" href="#home">Kembali ke atas <span aria-hidden="true">↑</span></a></div>
+          <div>
+            <p class="eyebrow eyebrow-light">
+              <span class="eyebrow-line"></span> ADA IDE ATAU PROYEK?
+            </p>
+            <h2 id="contact-title">
+              Mari ciptakan sesuatu yang <em>bermakna.</em>
+            </h2>
+            <p class="contact-description">
+              Punya proyek atau kesempatan untuk dibicarakan? Silakan hubungi
+              saya.
+            </p>
+            <p class="contact-location" id="contact-location"></p>
+          </div>
+          <div class="contact-actions">
+            <div class="contact-links" id="contact-links"></div>
+            <a class="button button-light" href="#home"
+              >Kembali ke atas <span aria-hidden="true">↑</span></a
+            >
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer"><div class="container footer-inner"><a class="wordmark footer-wordmark" href="#home">SYAHANA MAYA<span>.</span></a><p>© 2026 Syahana Maya Sya'bana. Hak Cipta Dilindungi.</p><a class="footer-top" href="#top">Kembali ke atas ↑</a></div></footer>
-    <button class="back-to-top" type="button" aria-label="Kembali ke atas">↑</button>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="wordmark footer-wordmark" href="#home"
+          >SYAHANA MAYA<span>.</span></a
+        >
+        <p>© 2026 Syahana Maya Sya'bana. Hak Cipta Dilindungi.</p>
+        <a class="footer-top" href="#top">Kembali ke atas ↑</a>
+      </div>
+    </footer>
+    <button class="back-to-top" type="button" aria-label="Kembali ke atas">
+      ↑
+    </button>
 
-    <dialog class="case-study-dialog" id="case-study-dialog" aria-labelledby="case-study-title">
-      <div class="dialog-topbar"><a class="dialog-back" href="#projects">← <span>Kembali ke proyek</span></a><button class="dialog-close" type="button" aria-label="Tutup detail proyek">×</button></div>
+    <dialog
+      class="case-study-dialog"
+      id="case-study-dialog"
+      aria-labelledby="case-study-title"
+    >
+      <div class="dialog-topbar">
+        <a class="dialog-back" href="#projects"
+          >← <span>Kembali ke proyek</span></a
+        ><button
+          class="dialog-close"
+          type="button"
+          aria-label="Tutup detail proyek"
+        >
+          ×
+        </button>
+      </div>
       <div class="dialog-content" id="case-study-content"></div>
       <div class="case-study-pagination" id="case-study-pagination"></div>
     </dialog>
-    <dialog class="image-dialog" id="image-dialog" aria-label="Pratinjau gambar">
-      <button class="dialog-close image-close" type="button" aria-label="Tutup pratinjau gambar">×</button>
-      <img id="certificate-preview" src="" alt="">
+    <dialog
+      class="image-dialog"
+      id="image-dialog"
+      aria-label="Pratinjau gambar"
+    >
+      <button
+        class="dialog-close image-close"
+        type="button"
+        aria-label="Tutup pratinjau gambar"
+      >
+        ×
+      </button>
+      <img id="certificate-preview" src="" alt="" />
       <p class="image-caption" id="certificate-caption"></p>
     </dialog>
   </body>
